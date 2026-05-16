@@ -2,4 +2,6 @@
 .idea
 .venv
 *.log
+*.sqlite
+*.db
 sync.json
