@@ -1,5 +1,5 @@
 /data/sync_state.sqlite
 .idea
 .venv
-/logs/s3-sync.log
-
+*.log
+sync.json
