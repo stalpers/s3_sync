@@ -1,0 +1,41 @@
+{
+  "database": {
+    "path": "data/sync_state.sqlite"
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/s3-sync.log"
+  },
+  "defaults": {
+    "dry_run": true,
+    "delete_mode": "ignore",
+    "conflict_strategy": "keep_newer",
+    "hash_mode": "etag_then_sha256_on_conflict"
+  },
+  "sync_pairs": [
+    {
+      "name": "main-sync",
+      "bucket_a": {
+        "name": "uploads",
+        "prefix": "images/",
+        "endpoint_url": "http://wsl:9000",
+        "profile": "minio-wsl",
+        "region": "us-east-1"
+      },
+      "bucket_b": {
+        "name": "uploads",
+        "prefix": "images/",
+        "endpoint_url": "http://linux:9000",
+        "profile": "minio-linux",
+        "region": "us-east-1"
+      },
+      "sync": {
+        "dry_run": true,
+        "delete_mode": "ignore",
+        "conflict_strategy": "keep_newer",
+        "hash_mode": "etag_then_sha256_on_conflict",
+        "max_sha256_size_mb": 100
+      }
+    }
+  ]
+}
